@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pagespoke": {
+      "type": "http",
+      "url": "https://mcp.pagespoke.com/mcp",
+      "oauth": {
+        "clientId": "pagespoke-claude-code",
+        "scopes": "read manage"
+      }
+    }
+  }
+}

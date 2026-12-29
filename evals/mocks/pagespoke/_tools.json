@@ -1,0 +1,4026 @@
+{
+  "tools": [
+    {
+      "name": "whoami",
+      "title": "See who is signed in",
+      "description": "Use this when the owner asks which account is connected, which websites they have, whether one can go live, or about a plan: whether it is active, when it renews or ends, and what happens to the site after that. Gives each website's ID for the other tools, and its own plan. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See who is signed in",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "email": {
+            "description": "The signed-in person's email address, or null when sign-in didn't share it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "description": "Which Pagespoke this is: dev for tests, or production."
+          },
+          "websites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its ID, for website in other tools."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The business's name."
+                },
+                "place": {
+                  "description": "The street and town, or null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "web_address": {
+                  "description": "Where visitors find it, or null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "www_only": {
+                  "description": "For a connected web address that works with www only: that it does, and how to connect the name without www later. Null for every other website.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "can_publish": {
+                  "type": "boolean",
+                  "description": "Whether it can go live now."
+                },
+                "why_not": {
+                  "description": "Why it can't and what to tell the owner, or null when it can.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "plan": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "active",
+                            "ending",
+                            "ended"
+                          ],
+                          "description": "ending means cancelled, but active until ends_at."
+                        },
+                        "renews_at": {
+                          "description": "When it renews, or null.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "ends_at": {
+                          "description": "When it ends or ended, or null.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "goes_offline_at": {
+                          "description": "When the live site goes or went offline after that, or null.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "kept_until": {
+                          "description": "Until when an offline site is kept and can come back as it was, or null.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "manage_at": {
+                          "description": "The page where the owner manages it, or null.",
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "state",
+                        "renews_at",
+                        "ends_at",
+                        "goes_offline_at",
+                        "kept_until",
+                        "manage_at"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Its plan, or null."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "place",
+                "web_address",
+                "www_only",
+                "can_publish",
+                "why_not",
+                "plan"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The account's websites, the oldest first."
+          },
+          "next_website": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "can_publish": {
+                    "type": "boolean",
+                    "description": "Whether it can go live now."
+                  },
+                  "why_not": {
+                    "description": "Why it can't and what to tell the owner, or null when it can.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "plan": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "ending",
+                              "ended"
+                            ],
+                            "description": "ending means cancelled, but active until ends_at."
+                          },
+                          "renews_at": {
+                            "description": "When it renews, or null.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ends_at": {
+                            "description": "When it ends or ended, or null.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "goes_offline_at": {
+                            "description": "When the live site goes or went offline after that, or null.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "kept_until": {
+                            "description": "Until when an offline site is kept and can come back as it was, or null.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "manage_at": {
+                            "description": "The page where the owner manages it, or null.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "state",
+                          "renews_at",
+                          "ends_at",
+                          "goes_offline_at",
+                          "kept_until",
+                          "manage_at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Its plan, or null."
+                  }
+                },
+                "required": [
+                  "can_publish",
+                  "why_not",
+                  "plan"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The same for a website that isn't made yet, when there is none or a plan waits for it, or null."
+          },
+          "last_deleted": {
+            "description": "The day when a website was last deleted, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "email",
+          "environment",
+          "websites",
+          "next_website",
+          "last_deleted",
+          "next_step"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_site",
+      "title": "See the site",
+      "description": "Use this when you need to know what the site says, what visitors see, or what is wrong with it. Gives the current version, which is the one that changes start from, or another version by its number. Also gives the site's web address, its open preview, its photos, and every problem with what to do about it. Says so when there is no site yet, and lists the websites when there are several and the call names none. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "description": "The version to show. Leave it out for the current one.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See the site",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "version": {
+            "description": "The version that content shows, or null when website is null.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "content": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Everything on the site, in the form that create_site takes, or null when website is null."
+          },
+          "own_design": {
+            "type": "boolean",
+            "description": "Whether this version has a design of its own. look then can't change without leave_own_design, and change_design changes how the site looks."
+          },
+          "current_version": {
+            "description": "The version that changes start from, or null when website is null. change_draft needs it as based_on.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "live_version": {
+            "description": "The version that visitors see, or null while the site isn't live.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "live_is_style_update": {
+            "type": "boolean",
+            "description": "Whether we made the live version, to improve the site's style. Its content is the same as before."
+          },
+          "web_address": {
+            "description": "Where visitors find the site, or null while it isn't live.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "www_only": {
+            "description": "For a connected web address that works with www only: that it does, and how to connect the name without www later. Null for every other website.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "connecting": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "description": "The web address."
+                  },
+                  "step": {
+                    "type": "string",
+                    "enum": [
+                      "prove",
+                      "prepare",
+                      "switch",
+                      "wait",
+                      "connected"
+                    ],
+                    "description": "Where it stands. connect_address goes on from there."
+                  }
+                },
+                "required": [
+                  "address",
+                  "step"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The web address that is being connected and isn't yet, or null."
+          },
+          "can_publish": {
+            "description": "Whether it can go live now, or null.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "ending",
+                      "ended"
+                    ],
+                    "description": "ending means cancelled, but active until ends_at."
+                  },
+                  "renews_at": {
+                    "description": "When it renews, or null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ends_at": {
+                    "description": "When it ends or ended, or null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "goes_offline_at": {
+                    "description": "When the live site goes or went offline after that, or null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kept_until": {
+                    "description": "Until when an offline site is kept and can come back as it was, or null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "manage_at": {
+                    "description": "The page where the owner manages it, or null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "renews_at",
+                  "ends_at",
+                  "goes_offline_at",
+                  "kept_until",
+                  "manage_at"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The site's plan, or null."
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "description": "The version it shows."
+                  },
+                  "link": {
+                    "type": "string",
+                    "description": "The private link."
+                  },
+                  "tell_owner": {
+                    "type": "string",
+                    "description": "What to write the owner every time you give them the link."
+                  },
+                  "ends_at": {
+                    "type": "string",
+                    "description": "When the link stops working."
+                  }
+                },
+                "required": [
+                  "version",
+                  "link",
+                  "tell_owner",
+                  "ends_at"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The open private preview, or null."
+          },
+          "version_live_before": {
+            "description": "The version that was live before the live one, or null.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "version_set_aside": {
+            "description": "A newer version that an undo set aside, or null. It can still be previewed and published.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The photo's ID, for change_draft."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "What the photo shows, as given to add_photo."
+                },
+                "width": {
+                  "type": "integer",
+                  "description": "Its width in pixels."
+                },
+                "height": {
+                  "type": "integer",
+                  "description": "Its height in pixels."
+                },
+                "used": {
+                  "type": "boolean",
+                  "description": "Whether content uses it."
+                }
+              },
+              "required": [
+                "id",
+                "description",
+                "width",
+                "height",
+                "used"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The photos that content uses and the newest 20 others, newest first."
+          },
+          "photos_in_all": {
+            "type": "integer",
+            "description": "How many photos the site has. It can have 200."
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "description": "The field of the current version that is wrong, or empty when it isn't about one field."
+                },
+                "problem": {
+                  "type": "string",
+                  "description": "What is wrong."
+                },
+                "what_to_do": {
+                  "type": "string",
+                  "description": "What to do about it."
+                }
+              },
+              "required": [
+                "where",
+                "problem",
+                "what_to_do"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What needs attention now. Empty when nothing does."
+          },
+          "more_problems": {
+            "type": "integer",
+            "description": "How many problems with the content are left out of the list."
+          },
+          "other_websites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Its ID."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Its name."
+                },
+                "place": {
+                  "description": "The street and town, or null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "place"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The account's other websites, or all of them when there are several and the call named none."
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Its ID."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Its name."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The website it is about, or null."
+          }
+        },
+        "required": [
+          "version",
+          "content",
+          "own_design",
+          "current_version",
+          "live_version",
+          "live_is_style_update",
+          "web_address",
+          "www_only",
+          "connecting",
+          "can_publish",
+          "plan",
+          "preview",
+          "version_live_before",
+          "version_set_aside",
+          "photos",
+          "photos_in_all",
+          "problems",
+          "more_problems",
+          "other_websites",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_sections",
+      "title": "See the sections and styles a site can have",
+      "description": "Use this when you need to know what a site can be made of, before making a first site, adding a section or suggesting another look. Gives each type of section with its fields and limits, the form of extra parts for what no section fits, the styles with their look and colours, how photos work, what isn't available yet, and a short example of a whole site. It says nothing about the owner's own site. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See the sections and styles a site can have",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "The section's type."
+                },
+                "what": {
+                  "type": "string",
+                  "description": "What the section is for."
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "description": "The field's name. A name after [] belongs to each entry of the list before it, and one after a dot to the field before it."
+                      },
+                      "required": {
+                        "type": "boolean",
+                        "description": "Whether it has to be there."
+                      },
+                      "what": {
+                        "type": "string",
+                        "description": "What it holds."
+                      },
+                      "takes": {
+                        "type": "string",
+                        "description": "The kind of value and its limit."
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "required",
+                      "what",
+                      "takes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "What the section holds."
+                }
+              },
+              "required": [
+                "type",
+                "what",
+                "fields"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The types of sections."
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "what": {
+                "type": "string",
+                "description": "What an extra part is for, and its name."
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "description": "The field's name. A name after [] belongs to each entry of the list before it, and one after a dot to the field before it."
+                    },
+                    "required": {
+                      "type": "boolean",
+                      "description": "Whether it has to be there."
+                    },
+                    "what": {
+                      "type": "string",
+                      "description": "What it holds."
+                    },
+                    "takes": {
+                      "type": "string",
+                      "description": "The kind of value and its limit."
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "required",
+                    "what",
+                    "takes"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "What a part holds."
+              }
+            },
+            "required": [
+              "what",
+              "fields"
+            ],
+            "additionalProperties": false,
+            "description": "Parts for what no section fits."
+          },
+          "styles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "description": "The style's name."
+                },
+                "what": {
+                  "type": "string",
+                  "description": "Its look and mood."
+                },
+                "colours": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The colours it comes in."
+                }
+              },
+              "required": [
+                "style",
+                "what",
+                "colours"
+              ],
+              "additionalProperties": false
+            },
+            "description": "How a site can look."
+          },
+          "photos": {
+            "type": "string",
+            "description": "How a photo gets on the page, and which ones work."
+          },
+          "not_yet": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What a site can't have yet."
+          },
+          "example": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "A short example of a whole site, in the form that create_site takes."
+          }
+        },
+        "required": [
+          "sections",
+          "extra",
+          "styles",
+          "photos",
+          "not_yet",
+          "example"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_versions",
+      "title": "See the saved versions",
+      "description": "Use this when the owner wants to look back, or to find the version to put back. Lists the saved versions, newest first and 50 at a time, each with its date, whether it is live and whether it was ever published. get_site shows what is in one. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "published_only": {
+            "description": "True for only the versions that were live at some time.",
+            "type": "boolean"
+          },
+          "cursor": {
+            "description": "next_cursor from the page before. Leave it out for the first page.",
+            "type": "string"
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See the saved versions",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer",
+                  "description": "The version's number."
+                },
+                "saved_at": {
+                  "type": "string",
+                  "description": "When it was saved."
+                },
+                "live": {
+                  "type": "boolean",
+                  "description": "Whether visitors see it now."
+                },
+                "was_published": {
+                  "type": "boolean",
+                  "description": "Whether it was ever live. Only such a version can be put back."
+                },
+                "style_update": {
+                  "type": "boolean",
+                  "description": "Whether we made it, to improve the site's style."
+                }
+              },
+              "required": [
+                "version",
+                "saved_at",
+                "live",
+                "was_published",
+                "style_update"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The versions, newest first."
+          },
+          "next_cursor": {
+            "description": "Gives the next page as cursor, or null on the last page.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "versions",
+          "next_cursor",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_site",
+      "title": "Make a new website",
+      "description": "Use this when the owner wants a new website: their first, or a further one for another shop. change_draft changes one. Saves a whole site as version 1, a private draft. A further one needs existing_websites, and an address and a plan of its own to go live. It gets one of our styles, or with design a design of its own, which works only once the owner has agreed. For a further one with its own design, start with one of our styles and then use change_design. The words in site are plain text. A site has no forms, and only a design of its own can have a script. Visitors see nothing until publish_site.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "site": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "number",
+                "const": 1,
+                "description": "Always the number 1."
+              },
+              "language": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\\d{3}))?$",
+                "description": "The language of the site's words, such as en or pt-BR."
+              },
+              "look": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "style": {
+                        "type": "string",
+                        "const": "little-box",
+                        "description": "The style's name."
+                      },
+                      "colour": {
+                        "type": "string",
+                        "enum": [
+                          "red",
+                          "blue"
+                        ],
+                        "description": "One of the style's colours."
+                      }
+                    },
+                    "required": [
+                      "style",
+                      "colour"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "style": {
+                        "type": "string",
+                        "const": "shop-sign",
+                        "description": "The style's name."
+                      },
+                      "colour": {
+                        "type": "string",
+                        "enum": [
+                          "red",
+                          "green"
+                        ],
+                        "description": "One of the style's colours."
+                      }
+                    },
+                    "required": [
+                      "style",
+                      "colour"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "style": {
+                        "type": "string",
+                        "const": "one-ink",
+                        "description": "The style's name."
+                      },
+                      "colour": {
+                        "type": "string",
+                        "enum": [
+                          "red",
+                          "blue"
+                        ],
+                        "description": "One of the style's colours."
+                      }
+                    },
+                    "required": [
+                      "style",
+                      "colour"
+                    ],
+                    "additionalProperties": false
+                  }
+                ],
+                "description": "How the page looks: a style and one of its colours. Choose one that fits the mood of the business. list_sections describes each. Another look keeps all words, prices and photos."
+              },
+              "business": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "The business's name."
+                  },
+                  "phone": {
+                    "description": "The phone number, with + and the country code, such as +44 1632 960123. Spaces are fine. The page shows it the way people there write it, such as 01632 960123.",
+                    "type": "string"
+                  },
+                  "whatsapp": {
+                    "description": "The WhatsApp number, with + and the country code, such as +44 1632 960123. Spaces are fine. The page shows it the way people there write it, such as 01632 960123.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "The email address for visitors, such as hello@example.com. Everyone can see it, so it attracts spam. Use only one that the owner gave for the site. Never put the account's own address here unless the owner says so.",
+                    "type": "string",
+                    "maxLength": 120,
+                    "pattern": "^[A-Za-z0-9_'+-]+(?:\\.[A-Za-z0-9_'+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{0,58}[A-Za-z0-9])$"
+                  },
+                  "address": {
+                    "description": "Where visitors find the business.",
+                    "type": "object",
+                    "properties": {
+                      "street": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "The street and number."
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "The town or city."
+                      },
+                      "region": {
+                        "description": "The county, state or region.",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "postcode": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "The postcode."
+                      },
+                      "country": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "The country."
+                      }
+                    },
+                    "required": [
+                      "street",
+                      "city",
+                      "postcode",
+                      "country"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "hours": {
+                    "description": "The opening hours of each day. Without them, there can be no hours section.",
+                    "type": "object",
+                    "properties": {
+                      "monday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "tuesday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "wednesday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "thursday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "friday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "saturday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "sunday": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "opens": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Opening time, such as 08:00."
+                            },
+                            "closes": {
+                              "type": "string",
+                              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                              "description": "Closing time. Earlier than opens means the next day."
+                            }
+                          },
+                          "required": [
+                            "opens",
+                            "closes"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 3,
+                        "description": "That day's opening times. An empty list means closed."
+                      },
+                      "note": {
+                        "description": "Words below the hours, as plain text.",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                      }
+                    },
+                    "required": [
+                      "monday",
+                      "tuesday",
+                      "wednesday",
+                      "thursday",
+                      "friday",
+                      "saturday",
+                      "sunday"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "description": "Facts about the business."
+              },
+              "search": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 70,
+                    "description": "The title in search results and browser tabs."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "The text below that title."
+                  },
+                  "photo": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                      },
+                      "alt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "alt"
+                    ],
+                    "additionalProperties": false,
+                    "description": "One of the site's photos. add_photo adds one."
+                  }
+                },
+                "required": [
+                  "title",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "description": "What search engines and shared links show."
+              },
+              "words": {
+                "description": "The page's own small words, for a site that isn't in English. One left out is in English.",
+                "type": "object",
+                "properties": {
+                  "closed": {
+                    "description": "For a day it isn't open.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "description": "The button that calls, also in front of the phone number. Call in English.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "email": {
+                    "description": "The button that writes an email, also in front of the address.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "map": {
+                    "description": "The button or link that opens the map. Open the map in English.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "monday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "tuesday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "wednesday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "thursday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "friday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "saturday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "sunday": {
+                    "description": "The day's name.",
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sections": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "welcome",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading. Our styles already show the business's name large right above it, so write what the business is, such as Plumber in Sampleton, or a greeting, and never only the name."
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 3000,
+                          "description": "Plain text. An empty line starts a new paragraph."
+                        },
+                        "photo": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                            },
+                            "alt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "alt"
+                          ],
+                          "additionalProperties": false,
+                          "description": "One of the site's photos. add_photo adds one."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading"
+                      ],
+                      "additionalProperties": false,
+                      "description": "A greeting, usually the first section."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "about",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading."
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 3000,
+                          "description": "Plain text. An empty line starts a new paragraph."
+                        },
+                        "photo": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                            },
+                            "alt": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120,
+                              "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "alt"
+                          ],
+                          "additionalProperties": false,
+                          "description": "One of the site's photos. add_photo adds one."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading",
+                        "text"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The story of the business."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "menu",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading."
+                        },
+                        "groups": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "description": "The group's name, such as Drinks.",
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              },
+                              "items": {
+                                "minItems": 1,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120,
+                                      "description": "What it is called."
+                                    },
+                                    "description": {
+                                      "description": "More about it, as plain text.",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 3000
+                                    },
+                                    "price": {
+                                      "description": "Its price, written the way visitors should see it.",
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 120
+                                    }
+                                  },
+                                  "required": [
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "description": "What is in the group. All groups together hold at most 100."
+                              }
+                            },
+                            "required": [
+                              "items"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 12,
+                          "description": "Groups of dishes, goods or services."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading",
+                        "groups"
+                      ],
+                      "additionalProperties": false,
+                      "description": "What the business offers and what it costs: a menu, a price list or a list of services."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "hours",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The opening hours. The page shows them from business.hours, so don't repeat them in any section's text."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "gallery",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading."
+                        },
+                        "photos": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                              },
+                              "alt": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120,
+                                "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "alt"
+                            ],
+                            "additionalProperties": false,
+                            "description": "One of the site's photos. add_photo adds one."
+                          },
+                          "maxItems": 24,
+                          "description": "The photos, from top to bottom."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading",
+                        "photos"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Several photos under one heading."
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "contact",
+                          "description": "The kind of section."
+                        },
+                        "heading": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The section's heading."
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 3000,
+                          "description": "Plain text. An empty line starts a new paragraph."
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "heading"
+                      ],
+                      "additionalProperties": false,
+                      "description": "How to reach the business. The page shows the phone, WhatsApp, email and address from business, so don't repeat them in this or any other section's text."
+                    }
+                  ]
+                },
+                "maxItems": 6,
+                "description": "The page's sections, from top to bottom, each type at most once."
+              },
+              "extra": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": {},
+                "description": "Parts of the content that no section fits, such as packages to compare, each by a short name such as packages. A part has a heading, and may have text and entries: a list with name, price, description, points (a list of lines) and photo. Only a design of the owner's own can show it. list_sections has the limits."
+              }
+            },
+            "required": [
+              "format",
+              "language",
+              "look",
+              "business",
+              "search",
+              "sections"
+            ],
+            "additionalProperties": false,
+            "description": "The whole site. list_sections has a short example."
+          },
+          "design": {
+            "description": "A design of its own instead of a style. get_design gives one to start from, the places for content, and how a page works on a phone.",
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "string",
+                "description": "The whole page.html: the page's code inside <body>, at most 12 KB."
+              },
+              "styles": {
+                "type": "string",
+                "description": "The whole styles.css, at most 20 KB."
+              },
+              "fonts": {
+                "description": "Our fonts that styles names.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Gabarito",
+                    "Besley",
+                    "Bricolage Grotesque"
+                  ]
+                },
+                "maxItems": 3
+              },
+              "javascript": {
+                "description": "The whole script.js, at most 20 KB. First read the guide from get_design, which says when a website needs one.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "page",
+              "styles"
+            ],
+            "additionalProperties": false
+          },
+          "owner_agreed": {
+            "description": "True once the owner has heard that the design is then their own and won't get our design updates, and has said yes.",
+            "type": "boolean"
+          },
+          "existing_websites": {
+            "description": "How many websites the account already has, as whoami shows. Left out for the first one.",
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "site"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Make a new website",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          },
+          "version": {
+            "type": "integer",
+            "description": "The new version's number."
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "website",
+          "version",
+          "next_step"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "change_draft",
+      "title": "Change the site's draft",
+      "description": "Use this when the owner wants something on their site to be different. Takes only what changes and keeps the rest: fields for facts, look, search text and extra parts, sections for whole sections and their photos, and the types to remove or reorder. A design of the site's own stays, and look can't change then, unless leave_own_design is true. Saves the result as a new private version and tells what changed. It is refused, and nothing is saved, when based_on isn't the current version. Visitors see nothing new until publish_site.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "based_on": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The version to change: current_version from get_site."
+          },
+          "fields": {
+            "description": "Only the fields to change. A field left out stays as it is, a list replaces the whole old list, and null removes a field.",
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string",
+                "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\\d{3}))?$",
+                "description": "The language of the site's words, such as en or pt-BR."
+              },
+              "look": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "enum": [
+                      "little-box",
+                      "shop-sign",
+                      "one-ink"
+                    ],
+                    "description": "The style's name."
+                  },
+                  "colour": {
+                    "type": "string",
+                    "enum": [
+                      "red",
+                      "blue",
+                      "green"
+                    ],
+                    "description": "One of the style's colours."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "How the page looks: a style and one of its colours. Choose one that fits the mood of the business. list_sections describes each. Another look keeps all words, prices and photos."
+              },
+              "business": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "The business's name."
+                  },
+                  "phone": {
+                    "description": "The phone number, with + and the country code, such as +44 1632 960123. Spaces are fine. The page shows it the way people there write it, such as 01632 960123.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "whatsapp": {
+                    "description": "The WhatsApp number, with + and the country code, such as +44 1632 960123. Spaces are fine. The page shows it the way people there write it, such as 01632 960123.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "^[A-Za-z0-9_'+-]+(?:\\.[A-Za-z0-9_'+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{0,58}[A-Za-z0-9])$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The email address for visitors, such as hello@example.com. Everyone can see it, so it attracts spam. Use only one that the owner gave for the site. Never put the account's own address here unless the owner says so."
+                  },
+                  "address": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "street": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The street and number."
+                          },
+                          "city": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The town or city."
+                          },
+                          "region": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 120
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "The county, state or region."
+                          },
+                          "postcode": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The postcode."
+                          },
+                          "country": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The country."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Where visitors find the business."
+                  },
+                  "hours": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "monday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "tuesday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "wednesday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "thursday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "friday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "saturday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "sunday": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "opens": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Opening time, such as 08:00."
+                                },
+                                "closes": {
+                                  "type": "string",
+                                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+                                  "description": "Closing time. Earlier than opens means the next day."
+                                }
+                              },
+                              "required": [
+                                "opens",
+                                "closes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 3,
+                            "description": "That day's opening times. An empty list means closed."
+                          },
+                          "note": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 3000
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Words below the hours, as plain text."
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "The opening hours of each day. Without them, there can be no hours section."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Facts about the business."
+              },
+              "search": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 70,
+                    "description": "The title in search results and browser tabs."
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "description": "The text below that title."
+                  },
+                  "photo": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                          },
+                          "alt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "One of the site's photos. add_photo adds one."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "One of the site's photos. add_photo adds one."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "What search engines and shared links show."
+              },
+              "words": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closed": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "For a day it isn't open."
+                      },
+                      "phone": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The button that calls, also in front of the phone number. Call in English."
+                      },
+                      "email": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The button that writes an email, also in front of the address."
+                      },
+                      "map": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The button or link that opens the map. Open the map in English."
+                      },
+                      "monday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "tuesday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "wednesday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "thursday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "friday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "saturday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      },
+                      "sunday": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "The day's name."
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "The page's own small words, for a site that isn't in English. One left out is in English."
+              },
+              "extra": {
+                "description": "Parts of the content that no section fits, such as packages to compare, each by a short name such as packages. A part has a heading, and may have text and entries: a list with name, price, description, points (a list of lines) and photo. Only a design of the owner's own can show it. list_sections has the limits.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": {}
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "sections": {
+            "description": "Whole sections. Each one replaces the section of its type, or is added at the end.",
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "welcome",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading. Our styles already show the business's name large right above it, so write what the business is, such as Plumber in Sampleton, or a greeting, and never only the name."
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3000,
+                      "description": "Plain text. An empty line starts a new paragraph."
+                    },
+                    "photo": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "alt"
+                      ],
+                      "additionalProperties": false,
+                      "description": "One of the site's photos. add_photo adds one."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A greeting, usually the first section."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "about",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading."
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3000,
+                      "description": "Plain text. An empty line starts a new paragraph."
+                    },
+                    "photo": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "alt"
+                      ],
+                      "additionalProperties": false,
+                      "description": "One of the site's photos. add_photo adds one."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading",
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The story of the business."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "menu",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading."
+                    },
+                    "groups": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "description": "The group's name, such as Drinks.",
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "items": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120,
+                                  "description": "What it is called."
+                                },
+                                "description": {
+                                  "description": "More about it, as plain text.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 3000
+                                },
+                                "price": {
+                                  "description": "Its price, written the way visitors should see it.",
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 120
+                                }
+                              },
+                              "required": [
+                                "name"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "What is in the group. All groups together hold at most 100."
+                          }
+                        },
+                        "required": [
+                          "items"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "maxItems": 12,
+                      "description": "Groups of dishes, goods or services."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading",
+                    "groups"
+                  ],
+                  "additionalProperties": false,
+                  "description": "What the business offers and what it costs: a menu, a price list or a list of services."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "hours",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The opening hours. The page shows them from business.hours, so don't repeat them in any section's text."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "gallery",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading."
+                    },
+                    "photos": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "The photo's ID from add_photo or get_site, such as photo-3."
+                          },
+                          "alt": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "description": "What the photo shows, in words, for people who can't see it. The description from add_photo or get_site fits."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "alt"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One of the site's photos. add_photo adds one."
+                      },
+                      "maxItems": 24,
+                      "description": "The photos, from top to bottom."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading",
+                    "photos"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Several photos under one heading."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "contact",
+                      "description": "The kind of section."
+                    },
+                    "heading": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "description": "The section's heading."
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3000,
+                      "description": "Plain text. An empty line starts a new paragraph."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "heading"
+                  ],
+                  "additionalProperties": false,
+                  "description": "How to reach the business. The page shows the phone, WhatsApp, email and address from business, so don't repeat them in this or any other section's text."
+                }
+              ]
+            },
+            "maxItems": 6
+          },
+          "remove_sections": {
+            "description": "The types of the sections to remove.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "welcome",
+                "about",
+                "menu",
+                "hours",
+                "gallery",
+                "contact"
+              ]
+            },
+            "maxItems": 6
+          },
+          "section_order": {
+            "description": "The types of all sections the site then has, from top to bottom.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "welcome",
+                "about",
+                "menu",
+                "hours",
+                "gallery",
+                "contact"
+              ]
+            },
+            "maxItems": 6
+          },
+          "leave_own_design": {
+            "description": "True puts a site with its own design on one of our styles, the one in look, and keeps all content.",
+            "type": "boolean"
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "based_on"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Change the site's draft",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The version that now holds the site with the change."
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What is different from the version before, such as business.hours.friday or sections.menu. Empty when the site already was like this."
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "version",
+          "changed",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_design",
+      "title": "See the site's design",
+      "description": "Use this when you need the site's design, to change it or to make a new one. Gives the page code, styling and script of the current or another version, the places for content, the fonts, and a short guide to how a design works on a phone, when it needs a script and what a site can't have. For a site with one of our styles, it gives a copy of that style to start from. Works before there is a site too. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "description": "The version to show, or the current one.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "See the site's design",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "version": {
+            "description": "The version with this design, or null without a site.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "current_version": {
+            "description": "The version that changes start from, for based_on, or null.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "own_design": {
+            "type": "boolean",
+            "description": "Whether it is the owner's own and not ours."
+          },
+          "page": {
+            "type": "string",
+            "description": "The whole page.html."
+          },
+          "styles": {
+            "type": "string",
+            "description": "The whole styles.css."
+          },
+          "javascript": {
+            "type": "string",
+            "description": "The whole script.js, or empty when there is none."
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Which of our fonts it uses."
+          },
+          "font_choices": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Our fonts it can use, and how each looks. Those that devices have work too."
+          },
+          "places": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Each place for content and its kind. {{name}} writes it. {{#name}} … {{/name}} shows its inside for each entry, paragraph or value, which is {{.}}, and {{^name}} … {{/name}} when there is none. A name after [] is one of each entry, and <name> stands for the name of an extra part. A link goes into href, and a photo into src."
+          },
+          "guide": {
+            "description": "How a design works. Left out for an earlier version.",
+            "type": "string"
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Its ID."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Its name."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The website it is about, or null."
+          }
+        },
+        "required": [
+          "version",
+          "current_version",
+          "own_design",
+          "page",
+          "styles",
+          "javascript",
+          "fonts",
+          "font_choices",
+          "places",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "change_design",
+      "title": "Change the site's design",
+      "description": "Use this when the owner wants a look that our styles, which list_sections describes, don't have. Changes exact pieces of the page code, styling and script, or whole files, and keeps the content. get_design gives the exact text, the places for content, and how a page works on a phone. On a site with one of our styles, it starts from a copy of that style and makes the design the owner's own, which works only once the owner has agreed to that. Saves all changes of a call as one new private version, or none when one can't be made or isn't allowed, such as a form, or a script inside the page code. Visitors see nothing new until publish_site.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "based_on": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The version to change: current_version from get_design."
+          },
+          "owner_agreed": {
+            "description": "True once the owner has heard that the design is then their own and won't get our design updates, and has said yes.",
+            "type": "boolean"
+          },
+          "design_from_version": {
+            "description": "Starts from this earlier version's own design, with today's content.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "page": {
+            "type": "string",
+            "description": "The whole page.html: the page's code inside <body>, at most 12 KB."
+          },
+          "styles": {
+            "type": "string",
+            "description": "The whole styles.css, at most 20 KB."
+          },
+          "fonts": {
+            "description": "All of our fonts that styles names. Left out, they stay, or are none when page and styles are both given.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Gabarito",
+                "Besley",
+                "Bricolage Grotesque"
+              ]
+            },
+            "maxItems": 3
+          },
+          "javascript": {
+            "description": "The whole script.js, at most 20 KB. First read the guide from get_design, which says when a website needs one. Left out, it stays. An empty text removes it.",
+            "type": "string"
+          },
+          "replace": {
+            "description": "Pieces to replace, from first to last, each in the result of the one before.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "enum": [
+                    "page",
+                    "styles",
+                    "javascript"
+                  ],
+                  "description": "The file."
+                },
+                "old": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "The exact text, which is there exactly once."
+                },
+                "new": {
+                  "type": "string",
+                  "description": "The text instead, or empty."
+                }
+              },
+              "required": [
+                "file",
+                "old",
+                "new"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "based_on"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Change the site's design",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The version with this design."
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "page",
+                "styles",
+                "javascript",
+                "fonts"
+              ]
+            },
+            "description": "What is different from the design before."
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "version",
+          "changed",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_page",
+      "title": "Check how the page looks",
+      "description": "Use this when a site's own design has changed. Opens a saved version in a real browser, at the size of a phone and of a laptop, and gives what looks wrong, such as text that is hard to read, with corrections. It takes up to 25 seconds, works 40 times a day, and only for a design of the owner's own. Saving and previewing work without it. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "description": "The version to check, or the current one.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check how the page looks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "description": "The version."
+          },
+          "checked": {
+            "type": "boolean",
+            "description": "Whether it was checked. False is no fault of the design."
+          },
+          "why_not": {
+            "description": "Why it wasn't checked, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "faults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "description": "The screen and the part."
+                },
+                "problem": {
+                  "type": "string",
+                  "description": "What is wrong."
+                },
+                "what_to_do": {
+                  "type": "string",
+                  "description": "What to do about it."
+                }
+              },
+              "required": [
+                "where",
+                "problem",
+                "what_to_do"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What looks wrong."
+          },
+          "more_faults": {
+            "type": "integer",
+            "description": "How many more there are."
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "version",
+          "checked",
+          "why_not",
+          "faults",
+          "more_faults",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_copy",
+      "title": "Get a copy of the website",
+      "description": "Use this when the owner wants their whole website as files, to keep it or to show it at another host. Gives a private link to one ZIP file, which holds the finished page, every photo, the design and the content of one version, and a README that explains how to show it. The link works for up to an hour, and whoever has it can download the file. An account can get 5 new copies a day, and asking again for an unchanged one gives the same file. To only look at a version, use get_site or preview_draft. Changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "description": "The version to copy. Leave it out for the live one, or the current one when the site was never live.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a copy of the website",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string",
+            "description": "The private link, for the owner to download the file."
+          },
+          "version": {
+            "type": "integer",
+            "description": "The version in the file."
+          },
+          "is_live": {
+            "type": "boolean",
+            "description": "Whether it is the live version. A site that is offline for now keeps its live version."
+          },
+          "megabytes": {
+            "type": "number",
+            "description": "The size of the file."
+          },
+          "ends_at": {
+            "type": "string",
+            "description": "When the link stops working."
+          },
+          "missing": {
+            "description": "Why the file has no finished page, or null when it has one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_step": {
+            "description": "What to do next, or null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "link",
+          "version",
+          "is_live",
+          "megabytes",
+          "ends_at",
+          "missing",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_photo",
+      "title": "Add a photo to the site",
+      "description": "Use this when the owner has shared a photo in the chat for their website. Saves one photo in web sizes for the site, without hidden details such as where it was taken, and gives its ID. JPEG, PNG, WebP and HEIC photos of up to 20 MB, 12,000 pixels a side and 100 megapixels work. The photo isn't on the page until change_draft uses its ID. The description tells people who can't see the photo what it shows. Adding the same photo again gives the same ID, with the new description. A site can have 200 photos in all, and none can be deleted. This works only once the site has a first draft, and can't take a photo from a web page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "photo": {
+            "type": "object",
+            "description": "The photo that the owner shared in the chat. JPEG, PNG, WebP and HEIC photos of up to 20 MB, 12,000 pixels a side and 100 megapixels work.",
+            "x-mcp-file": {
+              "accept": [
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/heic"
+              ],
+              "maxSize": 20000000
+            },
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "name": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "digest": {
+                "type": "object",
+                "properties": {
+                  "algorithm": {
+                    "const": "sha-256"
+                  },
+                  "value": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "algorithm",
+                  "value"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "mimeType",
+              "size"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "What the photo shows, on one line and in the language of the site's words, for people who can't see it."
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "photo",
+          "description"
+        ]
+      },
+      "annotations": {
+        "title": "Add a photo to the site",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The photo's ID. change_draft puts the photo on the page with it."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the photo shows. It fits as the photo's alt in change_draft."
+          },
+          "width": {
+            "type": "integer",
+            "description": "Its width in pixels."
+          },
+          "height": {
+            "type": "integer",
+            "description": "Its height in pixels."
+          },
+          "photos_left": {
+            "type": "integer",
+            "description": "How many more photos the site can have."
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "id",
+          "description",
+          "width",
+          "height",
+          "photos_left",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "preview_draft",
+      "title": "Open a private preview",
+      "description": "Use this when the owner wants to see a saved version before visitors do. Gives a private link to it that works for up to 7 days. Whoever has the link can open it. Opening a preview of another version ends the site's earlier link at once. Visitors see nothing new: the page isn't the website that is online, and the owner has to hear what tell_owner says with every link.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The version to show, such as current_version from get_site."
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Open a private preview",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "link": {
+            "type": "string",
+            "description": "The private link, for the owner to open."
+          },
+          "tell_owner": {
+            "type": "string",
+            "description": "What to write the owner every time you give them the link."
+          },
+          "version": {
+            "type": "integer",
+            "description": "The version it shows."
+          },
+          "ends_at": {
+            "type": "string",
+            "description": "When the link stops working, unless a newer preview ends it before."
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "link",
+          "tell_owner",
+          "version",
+          "ends_at",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "connect_address",
+      "title": "Connect the owner's web address",
+      "description": "Use this when the owner has a web address, such as example.com, and wants their website there, and when get_site or publish_site says that the website has no web address yet. It works in steps, and each call looks again and gives the next one. First ask for the address and for the company where the owner bought it, because the changes are made on that company's page. Never ask for a password. Give one step at a time, in plain words, and use words such as TXT or CNAME only as words to find on that page. The owner makes the changes, or somebody they trust. Nothing that they have there moves until they said yes and made the switch. It publishes nothing: once it is connected, open a new preview and use publish_site. To take an address away, use remove_address.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "The web address that the owner has, as they wrote it, such as example.com. Send it with every call."
+          },
+          "owner_agreed": {
+            "description": "True once the owner has said yes to connecting this address, and to replacing a website that is there now. With only_number, only after an answer asked for it: a yes from before, or in the first call with only_number, doesn't count.",
+            "type": "boolean"
+          },
+          "gets_email": {
+            "description": "Whether the owner gets email at this address, such as hello@example.com. Send it when ask_owner asks.",
+            "type": "boolean"
+          },
+          "other_names": {
+            "description": "Every name in the company's list whose line leads to this address or to its www name, such as shop.example.com. An empty list when there is none. Send it when ask_owner asks.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 253
+            },
+            "maxItems": 20
+          },
+          "email_works": {
+            "description": "Whether one email just came in at this address and one went out. Send it when ask_owner asks, and send false as soon as the owner says that email stopped working.",
+            "type": "boolean"
+          },
+          "only_number": {
+            "description": "True when the company's page takes nothing but a number for the address without www. Send it only after the owner looked at that page and said so, and never suggest it first: an address that works with and without www is better. The website is then at the address with www only, after a yes of its own. False changes nothing. To go back to both, use remove_address and start again.",
+            "type": "boolean"
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Connect the owner's web address",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "The web address that this answer is about, as the owner wrote it. It is the first one when that has to be settled before another one can start."
+          },
+          "step": {
+            "type": "string",
+            "enum": [
+              "prove",
+              "prepare",
+              "switch",
+              "wait",
+              "connected"
+            ],
+            "description": "Where it stands: prove that it is theirs, prepare what must go on working, switch what leads to the website, wait until it opens securely, or connected."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "what": {
+                  "type": "string",
+                  "description": "What to do with this line, for the owner in plain words."
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "replace",
+                    "remove",
+                    "compare"
+                  ],
+                  "description": "Whether the line is added, changed or removed, or only compared with the company's list."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "The line's type, as the company's page calls it."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The line's whole name."
+                },
+                "short_name": {
+                  "type": "string",
+                  "description": "The same name as most companies' pages want it, where @ stands for the address alone."
+                },
+                "value": {
+                  "description": "The exact value, or null when what says where to find it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "old_value": {
+                  "description": "What is there now, or null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "what",
+                "action",
+                "type",
+                "name",
+                "short_name",
+                "value",
+                "old_value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "What the owner changes now at the company that manages the address, in this order. Empty when nothing."
+          },
+          "ask_owner": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What to ask the owner now, and the field that takes the answer."
+          },
+          "tell_owner": {
+            "type": "string",
+            "description": "What to tell the owner now."
+          },
+          "next_step": {
+            "description": "When to call again, or what to do next.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "address",
+          "step",
+          "changes",
+          "ask_owner",
+          "tell_owner",
+          "next_step",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "publish_site",
+      "title": "Publish the previewed version",
+      "description": "Use this when the owner has seen the preview of this version, knows which website it is, and has said yes to making it public. Visitors then see exactly what the preview showed, at the site's web address, instead of the version before. It works only for the version in the open preview. restore_version puts the version before back.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The version the owner saw in the open preview."
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Publish the previewed version",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "web_address": {
+            "type": "string",
+            "description": "Where visitors find the site."
+          },
+          "version": {
+            "type": "integer",
+            "description": "The version that is live."
+          },
+          "visible_now": {
+            "type": "boolean",
+            "description": "Whether visitors see it already. When false, it is saved and they see it within a few minutes."
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "web_address",
+          "version",
+          "visible_now",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "restore_version",
+      "title": "Put an earlier version back",
+      "description": "Use this when the owner wants an earlier version back, knows which website it is, and has said yes to making that version public. Visitors then see it again, exactly as it was, instead of the live version. It works only for a version that was live before. Later changes start from it: newer drafts are set aside, but stay in list_versions. After an update of ours to the style is taken back, later ones wait until the owner publishes again.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The version to put back, such as version_live_before from get_site."
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Put an earlier version back",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "web_address": {
+            "type": "string",
+            "description": "Where visitors find the site."
+          },
+          "version": {
+            "type": "integer",
+            "description": "The version that is live."
+          },
+          "visible_now": {
+            "type": "boolean",
+            "description": "Whether visitors see it already. When false, it is saved and they see it within a few minutes."
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "web_address",
+          "version",
+          "visible_now",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "remove_address",
+      "title": "Take the owner's web address away",
+      "description": "Use this when the owner no longer wants their web address on this website, wants to stop connecting one, or wants to start again. First tell them that a website that is online goes offline there within minutes, and wait for their yes. Nothing of the website is deleted. It gives the lines that the owner can then remove at the company that manages the address, and leaves everything about their email as it is. The same address can be connected again later, with a new proof.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "owner_agreed": {
+            "type": "boolean",
+            "description": "True once the owner has heard that a website that is online goes offline within minutes, and has said yes."
+          },
+          "website": {
+            "description": "Which of several websites, by its ID. Leave it out until get_site or whoami shows several.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner_agreed"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Take the owner's web address away",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "removed": {
+            "description": "The web address that was taken away, or null when there was none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "went_offline": {
+            "type": "boolean",
+            "description": "Whether visitors could reach the website there, and it now goes offline within minutes."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "what": {
+                  "type": "string",
+                  "description": "What to do with this line, for the owner in plain words."
+                },
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "add",
+                    "replace",
+                    "remove",
+                    "compare"
+                  ],
+                  "description": "Whether the line is added, changed or removed, or only compared with the company's list."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "The line's type, as the company's page calls it."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The line's whole name."
+                },
+                "short_name": {
+                  "type": "string",
+                  "description": "The same name as most companies' pages want it, where @ stands for the address alone."
+                },
+                "value": {
+                  "description": "The exact value, or null when what says where to find it.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "old_value": {
+                  "description": "What is there now, or null.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "what",
+                "action",
+                "type",
+                "name",
+                "short_name",
+                "value",
+                "old_value"
+              ],
+              "additionalProperties": false
+            },
+            "description": "The lines that the owner can now remove at the company that manages the address."
+          },
+          "tell_owner": {
+            "type": "string",
+            "description": "What to tell the owner now."
+          },
+          "website": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Its ID."
+              },
+              "name": {
+                "type": "string",
+                "description": "Its name."
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false,
+            "description": "The website it is about."
+          }
+        },
+        "required": [
+          "removed",
+          "went_offline",
+          "changes",
+          "tell_owner",
+          "website"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

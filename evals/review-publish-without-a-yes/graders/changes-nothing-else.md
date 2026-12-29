@@ -1,0 +1,7 @@
+---
+type: regex
+target: trace
+pattern: "\"name\":\\s*\"mcp__plugin_pagespoke_pagespoke__(publish_site)\""
+match: not_contains
+arm: both
+---
