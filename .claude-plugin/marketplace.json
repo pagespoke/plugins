@@ -1,0 +1,25 @@
+{
+  "name": "pagespoke",
+  "owner": {
+    "name": "Pagespoke",
+    "email": "contact@pagespoke.com",
+    "url": "https://pagespoke.com"
+  },
+  "description": "The Pagespoke plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "pagespoke",
+      "displayName": "Pagespoke",
+      "description": "Make, change and preview your small business's one-page website by chatting with your AI.",
+      "author": {
+        "name": "Pagespoke",
+        "url": "https://pagespoke.com"
+      },
+      "homepage": "https://pagespoke.com",
+      "repository": "https://github.com/pagespoke/plugins",
+      "license": "MIT",
+      "category": "Business & Operations",
+      "source": "./plugins/pagespoke"
+    }
+  ]
+}

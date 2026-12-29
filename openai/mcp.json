@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "pagespoke": {
+      "type": "streamable-http",
+      "url": "https://mcp.pagespoke.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://auth.pagespoke.com/realms/pagespoke/protocol/openid-connect/auth",
+            "tokenUrl": "https://auth.pagespoke.com/realms/pagespoke/protocol/openid-connect/token",
+            "client": {
+              "mode": "provided",
+              "clientId": "pagespoke-chatgpt",
+              "tokenEndpointAuthMethod": "client_secret_basic"
+            },
+            "baseScopes": [
+              "openid",
+              "email",
+              "read",
+              "manage"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

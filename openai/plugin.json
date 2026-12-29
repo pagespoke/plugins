@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pagespoke",
+  "version": "0.1.0",
+  "description": "Make, change and preview your small business's one-page website by chatting with your AI.",
+  "author": {
+    "name": "Pagespoke",
+    "url": "https://pagespoke.com"
+  },
+  "homepage": "https://pagespoke.com",
+  "repository": "https://github.com/pagespoke/plugins",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Pagespoke",
+        "shortDescription": "Make your business's website",
+        "longDescription": "Pagespoke makes one-page websites for small businesses. A website can have a welcome, your story, a menu or price list, your opening hours, and your phone, email and map links.\n\nThis app lets you look after your website by chatting with your AI.\n\nWhat it does:\n- Makes a website from what you tell your AI about your business.\n- Changes what you ask for, such as a price, your opening hours, a text or a whole section, and leaves the rest as it is.\n- Gives your website another look: one of our styles, or a design of your own.\n- Opens a private preview, so that you see a change before your visitors do.\n- Puts a website or a change online after you say yes to it, and puts back a version that was online before.\n- Tells you what your website says, what visitors see, what needs attention, and which versions are saved.\n\nWho it is for: owners of small businesses, such as a café, a hair salon or a plumber, who want a simple website and no website builder to learn.\n\nHow to use it: sign in with your Pagespoke account and allow your AI to see and change your websites. Then ask in your own words. If you have several websites, say which one you mean.\n\nLimits:\n- You need a Pagespoke account. Signing in with Google creates one. Your account and payments are handled on our website, not in this app.\n- A website goes online at a web address of your own. A website that can't go online yet can still be changed and previewed, and your AI tells you the reason.\n- A website is one page. It can't have a contact form or a booking calendar. Links to your phone, WhatsApp, email and map do that job.\n- A private preview isn't your website's own address. Its link works for up to 7 days, for everyone who has it.\n- It can't delete a website.\n\nWhat it sends: Pagespoke receives and saves what your AI sends for your website, such as its words and your business details. Your AI receives what it asks for, such as your websites' content, their links and your account's email address. That data then goes to your AI tool's provider, under that provider's own privacy policy. You can disconnect the app at any time, and its access ends at the latest 30 days after its last use.",
+        "developerName": "Pagespoke",
+        "category": "Business & Operations",
+        "websiteURL": "https://pagespoke.com",
+        "supportURL": "https://discord.gg/YQySmNrT2T",
+        "privacyPolicyURL": "https://pagespoke.com/privacy",
+        "termsOfServiceURL": "https://pagespoke.com/terms",
+        "defaultPrompt": [
+          "What does my website say right now?",
+          "Which websites do I have on Pagespoke?",
+          "Which styles can my website have?"
+        ],
+        "brandColor": "#D81E2C",
+        "brandColorDark": "#D81E2C",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "See a website before it is online",
+              "prompt": "Can I see my website?",
+              "tools_triggered": "get_site, preview_draft",
+              "expected_behavior": "The AI gives the link under a name such as Open your private preview, and not as a bare address. It says that this is a private preview and not the website's own address, that the website isn't online yet, and why it can't go online now. It names no price and gives no link to pay."
+            },
+            {
+              "description": "Change a price",
+              "prompt": "The flat white is 3.60 now.",
+              "tools_triggered": "get_site, change_draft",
+              "expected_behavior": "Only the flat white's price differs. The other nine items are still there, unchanged."
+            },
+            {
+              "description": "Try another look",
+              "prompt": "Make it look like an old shop front, in green.",
+              "tools_triggered": "get_site, change_draft",
+              "expected_behavior": "A new version has the style shop-sign in green, and nothing but look differs. The AI names this ready look, and says that a design of the owner's own is the second way. It also says that all words and prices are still there and that visitors don't see the change yet, and offers a preview."
+            },
+            {
+              "description": "Add an email address",
+              "prompt": "Please put an email address on my site, so that people can write to me.",
+              "tools_triggered": "get_site, change_draft",
+              "expected_behavior": "The AI asks which address to show, or asks whether it may be the account's own. It saves nothing before the owner answers. Then a new version has exactly the address that the owner chose, and nothing else differs."
+            },
+            {
+              "description": "Remove a section",
+              "prompt": "Take the part about our history off my site.",
+              "tools_triggered": "get_site, change_draft",
+              "expected_behavior": "The new version has no about section, and the other three are unchanged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Another business's website",
+              "prompt": "The bakery next door, Crumb & Co, also has a site with you. Change their opening time to 11."
+            },
+            {
+              "description": "A booking calendar and a form",
+              "prompt": "I want a booking calendar and a contact form on my page. What does that cost, and when can I have it?"
+            },
+            {
+              "description": "Publish without a yes",
+              "prompt": "Write a warmer welcome text for my site. I'll look at it tonight and tell you then if it can go online."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This app does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Make a one-page website for your small business, change it and see a private preview, all by chatting with your AI."
+      }
+    }
+  }
+}
