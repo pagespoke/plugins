@@ -18,7 +18,7 @@ What it sends: Pagespoke receives and saves what your AI sends for your website,
 ## Connect
 
 - On claude.ai and in Cowork: open the plugin's Pagespoke entry under Connectors and sign in with your Pagespoke account.
-- In Claude Code: type `/mcp`, choose `pagespoke` and sign in with your Pagespoke account.
+- In Claude Code: install the plugin with `/plugin install pagespoke --marketplace pagespoke/plugins`, then type `/mcp`, choose `pagespoke` and sign in with your Pagespoke account.
 
 Allow the access the sign-in page asks for: seeing and changing your websites.
 
