@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pagespoke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Make, change and preview your small business's one-page website by chatting with your AI.",
   "author": {
     "name": "Pagespoke",
@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "Pagespoke",
         "shortDescription": "Make your business's website",
-        "longDescription": "Pagespoke makes one-page websites for small businesses. A website can have a welcome, your story, a menu or price list, your opening hours, and your phone, email and map links.\n\nThis app lets you look after your website by chatting with your AI.\n\nWhat it does:\n- Makes a website from what you tell your AI about your business.\n- Changes what you ask for, such as a price, your opening hours, a text or a whole section, and leaves the rest as it is.\n- Gives your website another look: one of our styles, or a design of your own.\n- Opens a private preview, so that you see a change before your visitors do.\n- Puts a website or a change online after you say yes to it, and puts back a version that was online before.\n- Tells you what your website says, what visitors see, what needs attention, and which versions are saved.\n\nWho it is for: owners of small businesses, such as a café, a hair salon or a plumber, who want a simple website and no website builder to learn.\n\nHow to use it: sign in with your Pagespoke account and allow your AI to see and change your websites. Then ask in your own words. If you have several websites, say which one you mean.\n\nLimits:\n- You need a Pagespoke account. Signing in with Google creates one. Your account and payments are handled on our website, not in this app.\n- A website goes online at a web address of your own. A website that can't go online yet can still be changed and previewed, and your AI tells you the reason.\n- A website is one page. Visitors reach you through links to your phone, WhatsApp, email and map.\n- A private preview isn't your website's own address. Its link works for up to 7 days, for everyone who has it.\n\nWhat it sends: Pagespoke receives and saves what your AI sends for your website, such as its words and your business details. Your AI receives what it asks for, such as your websites' content, their links and your account's email address. That data then goes to your AI tool's provider, under that provider's own privacy policy. You can disconnect the app at any time, and its access ends at the latest 30 days after its last use.",
+        "longDescription": "Pagespoke makes one-page websites for small businesses. A website can have a welcome, your story, a menu or price list, your opening hours, and your phone, email and map links.\n\nThis app lets you look after your website by chatting with your AI.\n\nWhat it does:\n- Makes a website from what you tell your AI about your business.\n- Changes what you ask for, such as a price, your opening hours, a text or a whole section, and leaves the rest as it is.\n- Gives your website another look: one of our styles, or a design of your own.\n- Opens a private preview, so that you see a change before your visitors do.\n- Puts a website or a change online after you say yes to it, and puts back a version that was online before.\n- Gives you a copy of your whole website as files, to keep or to show at another host.\n- Tells you what your website says, what visitors see, what needs attention, and which versions are saved.\n\nWho it is for: owners of small businesses, such as a café, a hair salon or a plumber, who want a simple website and no website builder to learn.\n\nHow to use it: sign in with your Pagespoke account and allow your AI to see and change your websites. Then ask in your own words. If you have several websites, say which one you mean.\n\nLimits:\n- You need a Pagespoke account. Your account and payments are handled on our website, not in this app.\n- A website goes online at a web address of your own. A website that can't go online yet can still be changed and previewed, and your AI tells you the reason.\n- A website is one page. Visitors reach you through links to your phone, WhatsApp, email and map.\n- A private preview isn't your website's own address. Its link works for up to 7 days, for everyone who has it.\n\nWhat it sends: Pagespoke receives and saves what your AI sends for your website, such as its words and your business details. Your AI receives what it asks for, such as your websites' content, their links and your account's email address. That data then goes to your AI tool's provider, under that provider's own privacy policy. You can disconnect the app at any time, and its access ends at the latest 30 days after its last use.",
         "developerName": "Pagespoke",
         "category": "Business & Operations",
         "websiteURL": "https://pagespoke.com",
@@ -33,6 +33,7 @@
         "logo": "./assets/logo.png"
       },
       "review": {
+        "demo_recording_url": "https://youtu.be/LloDZt92HS4",
         "test_cases": {
           "positive": [
             {

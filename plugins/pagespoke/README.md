@@ -6,7 +6,7 @@ This app lets you look after your website by chatting with your AI. Ask for a ne
 
 To use it, sign in with your Pagespoke account and allow your AI to see and change your websites. Then ask in your own words.
 
-A website goes online at a web address of your own. You need a Pagespoke account. Signing in with Google creates one. Your account and payments are handled on our website, not in this app.
+A website goes online at a web address of your own. You need a Pagespoke account. Your account and payments are handled on our website, not in this app.
 
 What it sends: Pagespoke receives and saves what your AI sends for your website, such as its words and your business details. Your AI receives what it asks for, such as your websites' content, their links and your account's email address. That data then goes to your AI tool's provider, under that provider's own privacy policy. You can disconnect the app at any time, and its access ends at the latest 30 days after its last use.
 
